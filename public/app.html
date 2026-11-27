@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nouvelle commande</title>
+<style>
+  :root{color-scheme:light;--bg:#f4f6fb;--card:#fff;--text:#172033;--muted:#68738a;--line:#e2e7f0;--accent:#4058d6;--accent-dark:#3046bb;--ok:#147a52;--err:#b42318;--soft:#eef1ff;--code:#f1f3f8;--shadow:0 16px 40px rgba(29,43,82,.08)}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top left,#e7ebff 0,transparent 36rem),var(--bg);color:var(--text);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{width:min(100% - 32px,1040px);margin:0 auto;padding:52px 0 64px;display:grid;gap:28px}
+  header{max-width:660px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--accent);font-size:.78rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+  .eyebrow:before{content:"";width:8px;height:8px;border-radius:50%;background:#697df0}
+  h1{font-size:clamp(2rem,4vw,2.7rem);line-height:1.12;letter-spacing:-.04em;margin:0}
+  .sub{color:var(--muted);margin:12px 0 0;font-size:1.02rem}
+  .grid{display:grid;gap:22px;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);align-items:start}
+  section{background:var(--card);border:1px solid rgba(226,231,240,.9);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+  h2{font-size:1.08rem;letter-spacing:-.015em;margin:0 0 18px}
+  label{display:block;font-size:.87rem;font-weight:650;margin:17px 0 7px}
+  input,select,button{font:inherit;color:inherit}
+  input,select{width:100%;height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+  input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(64,88,214,.14)}
+  input::placeholder{color:#9aa3b5}
+  .line-head,.line{display:grid;grid-template-columns:minmax(100px,1fr) minmax(105px,.7fr) 92px 42px;gap:9px;align-items:center}
+  .line-head{padding:0 2px;color:var(--muted);font-size:.75rem;font-weight:650}
+  .line{margin:8px 0}
+  .line input{min-width:0}
+  .remove{width:42px;height:42px;padding:0;border-color:transparent;color:var(--muted);font-size:1.25rem}
+  button{min-height:44px;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;padding:9px 14px;font-weight:650;transition:background .15s,border-color .15s,transform .15s}
+  button:hover{border-color:#b9c3d7;background:#f8f9fc}
+  button:active{transform:translateY(1px)}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 14px rgba(64,88,214,.2)}
+  button.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
+  button:disabled{opacity:.65;cursor:wait}
+  .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .hint{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+  .result{min-height:86px;padding:16px;background:#f8f9fc;border:1px solid var(--line);border-radius:12px}
+  .result .hint{margin:0}
+  .total{font-size:2.2rem;line-height:1.2;font-weight:760;letter-spacing:-.04em;margin-top:8px}
+  .ok{color:var(--ok);font-weight:700}
+  .err{color:var(--err);font-weight:650}
+  .lookup{display:flex;gap:9px}
+  .lookup input{max-width:130px}
+  .divider{border:0;border-top:1px solid var(--line);margin:25px 0 21px}
+  .technical{margin-top:15px;color:var(--muted);font-size:.8rem}
+  .technical summary{cursor:pointer;width:max-content}
+  pre{background:var(--code);border-radius:8px;padding:12px;overflow-x:auto;font-size:.78rem;margin:10px 0 0;white-space:pre-wrap;word-break:break-word}
+  @media(max-width:760px){main{padding-top:36px}.grid{grid-template-columns:1fr;gap:16px}}
+  @media(max-width:460px){main{width:min(100% - 22px,1040px);padding-top:28px}section{padding:20px 16px;border-radius:16px}.line-head,.line{grid-template-columns:minmax(85px,1fr) minmax(85px,.8fr) 66px 36px;gap:6px}.remove{width:36px}.lookup{align-items:center}.lookup input{max-width:none;flex:1}.lookup button{padding-inline:10px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Votre boutique</p>
+    <h1>Passer une commande</h1>
+    <p class="sub">Ajoutez vos articles, vérifiez le montant et validez votre commande en quelques instants.</p>
+  </header>
+
+  <div class="grid">
+    <section>
+      <h2>Nouvelle commande</h2>
+      <form id="form" novalidate>
+        <label for="email">Adresse e-mail</label>
+        <input id="email" type="email" placeholder="vous@exemple.fr" required>
+
+        <label for="ctype">Votre profil</label>
+        <select id="ctype">
+          <option value="standard">Client classique</option>
+          <option value="member">Membre — 5 % de remise</option>
+          <option value="event">Offre événement</option>
+        </select>
+
+        <label>Articles</label>
+        <div class="line-head" aria-hidden="true"><span>Article</span><span>Prix unitaire</span><span>Quantité</span><span></span></div>
+        <div id="lines"></div>
+        <div class="row" style="margin-top:12px">
+          <button type="button" id="add">＋ Ajouter un article</button>
+        </div>
+
+        <label for="fee">Frais de livraison (FCFA)</label>
+        <input id="fee" type="text" inputmode="numeric" value="0" placeholder="0">
+
+        <div class="row">
+          <button class="primary" id="send" type="submit">Valider la commande</button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2>Résultat</h2>
+      <div id="result" class="result" aria-live="polite"><span class="hint">Le récapitulatif de votre commande apparaîtra ici.</span></div>
+      <details id="technical" class="technical" hidden>
+        <summary>Détails supplémentaires</summary>
+        <pre id="raw"></pre>
+      </details>
+
+      <hr class="divider">
+      <h2>Retrouver une commande</h2>
+      <div class="lookup">
+        <input id="oid" type="number" min="1" placeholder="N° de commande" aria-label="Numéro de commande">
+        <button type="button" id="get">Rechercher</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const linesEl = $('lines');
+
+function addLine(name = '', price = '', qty = 1) {
+  const row = document.createElement('div');
+  row.className = 'line';
+  row.innerHTML =
+    '<input class="n" placeholder="Nom de l’article" aria-label="Nom de l’article">' +
+    '<input class="p" type="text" inputmode="numeric" placeholder="0 FCFA" aria-label="Prix unitaire en FCFA">' +
+    '<input class="q" type="number" min="1" step="1" aria-label="Quantité">' +
+    '<button class="remove" type="button" aria-label="Supprimer cet article">×</button>';
+  row.querySelector('.n').value = name;
+  row.querySelector('.p').value = price;
+  row.querySelector('.q').value = qty;
+  row.querySelector('button').onclick = () => { if (linesEl.children.length > 1) row.remove(); };
+  linesEl.appendChild(row);
+}
+addLine();
+$('add').onclick = () => addLine();
+
+function money(v) {
+  const n = Number(v);
+  return Number.isFinite(n) ? new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(n) + ' FCFA' : String(v);
+}
+
+function show(ok, title, data, extra, status) {
+  const box = $('result');
+  box.textContent = '';
+  const h = document.createElement('div');
+  h.className = ok ? 'ok' : 'err';
+  h.textContent = title;
+  box.appendChild(h);
+  if (extra) box.appendChild(extra);
+  if (status === 0) {
+    const hint = document.createElement('p');
+    hint.className = 'hint';
+    hint.textContent = 'Vérifiez votre connexion et réessayez.';
+    box.appendChild(hint);
+  }
+  const raw = $('raw');
+  $('technical').hidden = false;
+  $('technical').open = false;
+  raw.textContent = JSON.stringify({ statut: status, réponse: data }, null, 2);
+}
+
+function totalNode(total) {
+  const d = document.createElement('div');
+  d.className = 'total';
+  d.textContent = money(total);
+  return d;
+}
+
+function toCents(value) {
+  const match = String(value).trim().match(/^(\d+)$/);
+  if (!match) return null;
+  const cents = Number(match[1]) * 100;
+  return Number.isSafeInteger(cents) ? cents : null;
+}
+
+async function call(url, options) {
+  try {
+    const res = await fetch(url, options);
+    const text = await res.text();
+    let data;
+    try { data = JSON.parse(text); } catch { data = { réponse_brute: text }; }
+    return { ok: res.ok, status: res.status, data };
+  } catch (e) {
+    return { ok: false, status: 0, data: { error: 'Serveur injoignable : ' + e.message } };
+  }
+}
+
+$('form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const rows = [...linesEl.children];
+  const lines = rows.map(r => ({
+    name: r.querySelector('.n').value.trim(),
+    unit_price_cents: toCents(r.querySelector('.p').value),
+    quantity: Number(r.querySelector('.q').value)
+  }));
+  const email = $('email').value.trim();
+  const fee = toCents($('fee').value);
+  if (!email || !$('email').checkValidity() || lines.some(l => !l.name || l.unit_price_cents === null || !Number.isInteger(l.quantity) || l.quantity < 1) || fee === null) {
+    show(false, 'Vérifiez votre adresse e-mail, les prix et les quantités.', { error: 'Champs invalides' });
+    return;
+  }
+  const btn = $('send');
+  btn.disabled = true;
+  const ctype = encodeURIComponent($('ctype').value);
+  const r = await call('/orders?customer_type=' + ctype, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, lines, delivery_fee_cents: fee })
+  });
+  btn.disabled = false;
+  if (r.ok) {
+    if (r.data.id != null) $('oid').value = r.data.id;
+    show(true, 'Commande n° ' + r.data.id + ' enregistrée', r.data, totalNode(r.data.total), r.status);
+  } else {
+    show(false, r.data.error || r.data.message || 'La commande n’a pas pu être enregistrée.', r.data, null, r.status);
+  }
+});
+
+$('get').onclick = async () => {
+  const id = $('oid').value;
+  if (!id || Number(id) < 1) {
+    show(false, 'Saisissez un numéro de commande valide.', { error: 'Numéro de commande invalide' });
+    return;
+  }
+  const r = await call('/orders/' + encodeURIComponent(id));
+  if (r.ok) show(true, 'Commande n° ' + (r.data.id ?? id), r.data, r.data.total != null ? totalNode(r.data.total) : null, r.status);
+  else show(false, r.data.error || 'Commande introuvable.', r.data, null, r.status);
+};
+</script>
+</body>
+</html>
